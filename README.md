@@ -5,13 +5,14 @@
 Репозиторий содержит несколько сервисов и `docker-compose.yml` для их совместного запуска.
 
 ## Структура проекта
-Hotels/
-├─ booking_svc/
-├─ hotel_svc/
-├─ notification_svc/
-├─ user_svc/
-├─ docker-compose.yml
-└─ .env
+client
+  -> user_svc
+  -> hotel_svc
+  -> booking_svc
+       -> user_svc
+       -> hotel_svc
+       -> Kafka
+            -> notification_svc
 
 ## Сервисы
 
@@ -23,10 +24,15 @@ Hotels/
 
 ## Стек технологий
 
-- Python
-- Docker
-- Docker Compose
-- Mako (шаблоны)
+- Python 3.12
+- FastAPI
+- PostgreSQL
+- SQLAlchemy async
+- Alembic
+- Docker, Docker Compose
+- aiohttp
+- Kafka, aiokafka
+- JWT auth
 
 
 Назначение и API сервисов описываются в их исходном коде.
